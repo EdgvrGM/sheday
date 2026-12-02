@@ -10,7 +10,7 @@ import { parseGuide } from "@/lib/size-guides";
 import { productQuestionMessage, whatsappLink } from "@/lib/whatsapp";
 import type { Product } from "@/lib/types";
 
-import { resolveSelection, useProductSelection } from "./product-selection";
+import { useProductSelection } from "./product-selection";
 import { SizeGuide } from "./size-guide";
 import { useToast } from "./toast";
 import { Button, ButtonLink, Chip, QuantityStepper } from "./ui";
@@ -27,15 +27,13 @@ export function ProductPurchase({
   const toast = useToast();
   const router = useRouter();
   // Compartida con la galería, que muestra las fotos del color elegido
-  const { size, color, setSize, setColor } = useProductSelection();
+  const { setSize, setColor, sizes, effectiveSize, colors, effectiveColor } = useProductSelection();
   const [qty, setQty] = useState(1);
 
   const isPreorder = product.mode === "preorder";
   const variants = product.product_variants;
   // Guía de tallas propia del producto (se escribe en su ficha del admin)
   const guide = parseGuide(product.size_guide);
-  // Si solo hay una opción, se elige sola
-  const { sizes, effectiveSize, colors, effectiveColor } = resolveSelection(variants, size, color);
   const variant = variants.find((v) => v.size === effectiveSize && effectiveColor != null && v.color === effectiveColor);
 
   const stockForSize = (s: string) => variants.filter((v) => v.size === s).reduce((n, v) => n + v.stock, 0);
@@ -77,8 +75,8 @@ export function ProductPurchase({
                 selected={effectiveSize === s}
                 disabled={!isPreorder && stockForSize(s) === 0}
                 onClick={() => {
+                  // El color elegido se queda si existe en esta talla (si no, pasa a otro)
                   setSize(s);
-                  setColor(null);
                   setQty(1);
                 }}>
                 {s}
@@ -128,7 +126,7 @@ export function ProductPurchase({
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button icon={ShoppingBag} disabled={!canAdd} onClick={() => add(true)} className="flex-1">
-          {!variant ? (colors.length > 1 ? "Elige talla y color" : "Elige tu talla") : canAdd ? "Comprar" : "Agotado"}
+          {!variant ? (!effectiveSize ? (effectiveColor == null ? "Elige talla y color" : "Elige tu talla") : "Elige tu color") : canAdd ? "Comprar" : "Agotado"}
         </Button>
         <Button kind="secondary" disabled={!canAdd} onClick={() => add(false)} className="flex-1">
           Agregar a la bolsa

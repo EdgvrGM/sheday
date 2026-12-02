@@ -18,7 +18,7 @@ import type { Category, ProductMode } from "@/lib/types";
 
 const QUICK_SIZES = ["XS", "S", "M", "L", "XL", "Unitalla"];
 
-/** Botones rápidos según la categoría: las tallas de sus plantillas de guía (pantalones: MX y CH–XG; faldas: MX y XS–XL). */
+/** Botones rápidos según la categoría: las tallas de sus plantillas de guía (pantalones: MX y CH–XG; faldas: MX, 25–31 y XXCH–XG). */
 function quickSizesFor(category: Category | undefined): string[] {
   return categoryQuickSizes(category?.name, QUICK_SIZES);
 }

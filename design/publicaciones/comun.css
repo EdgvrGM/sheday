@@ -1,0 +1,93 @@
+/* Base de las publicaciones de Sheday (1080 × 1350, formato 4:5 de Facebook e Instagram). */
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=block");
+
+:root {
+  --ink: #2b1226;
+  --muted: #6b5763;
+  --line: #ebdde4;
+  --surface: #f8f2f5;
+  --paper: #ffffff;
+  --brand: #c4006a;
+  --bone: #f3e7ee;
+  --pink-soft: #f27bb8;
+  --night: #150b13;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
+body {
+  font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.post {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+}
+.post > * { flex-shrink: 0; }
+
+/* Temas */
+.on-surface { background: var(--surface); }
+.on-ink {
+  color: var(--bone);
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, #3d1a36 0%, transparent 72%), var(--ink);
+}
+
+/* Tipografía */
+.eyebrow {
+  font-family: "Bodoni Moda", serif; font-weight: 500; letter-spacing: 0.3em; margin-right: -0.3em;
+  line-height: 1; text-transform: uppercase;
+}
+.caps {
+  font-weight: 600; letter-spacing: 0.22em; margin-right: -0.22em; text-transform: uppercase;
+  line-height: 1.2;
+}
+.display { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500; line-height: 1.02; }
+.serif { font-family: "Bodoni Moda", serif; font-weight: 500; }
+.muted { color: var(--muted); }
+.on-ink .muted { color: rgb(243 231 238 / 0.78); }
+.balance { text-wrap: balance; }
+
+.rule { width: 64px; height: 3px; border-radius: 2px; background: var(--brand); }
+.on-ink .rule { background: var(--pink-soft); }
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 999px;
+  font-weight: 700; line-height: 1;
+}
+.pill-brand { background: var(--brand); color: var(--paper); }
+.pill-ink { background: var(--ink); color: var(--bone); }
+.pill-line { border: 2px solid currentColor; }
+
+/* Logo al pie: el claro sobre fondos claros y el oscuro sobre ciruela */
+.foot-logo { height: 54px; }
+.logo-dark { display: none; }
+.on-ink .logo-light { display: none; }
+.on-ink .logo-dark { display: block; }
+
+/* Dibujos de prendas e íconos (los arma comun.js) */
+[data-garment] svg, [data-icon] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.garment-body { fill: var(--g-fill, var(--paper)); stroke: var(--g-stroke, var(--ink)); }
+.garment-line { fill: none; stroke: var(--g-stroke, var(--ink)); }
+.garment-body, .garment-line {
+  stroke-width: var(--g-width, 3px); vector-effect: non-scaling-stroke;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.icon-line {
+  fill: none; stroke: var(--i-stroke, currentColor); stroke-width: var(--i-width, 3px);
+  vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-fill { fill: var(--i-fill, var(--paper)); }
+.icon-accent { fill: var(--brand); stroke: none; }
+.on-ink .icon-accent { fill: var(--pink-soft); }
+
+/* Hueco para foto: muestra la foto si se pasa ?foto=…; si no, un aviso para la vista previa */
+.photo { position: relative; overflow: hidden; background: var(--surface); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo .placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 22px; color: var(--muted); font-size: 26px; font-weight: 600;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 22px, rgb(235 221 228 / 0.55) 22px 24px),
+    var(--surface);
+}
+.photo .placeholder [data-garment] { --g-fill: var(--paper); --g-stroke: var(--muted); }
+.photo.has-photo .placeholder { display: none; }

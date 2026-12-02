@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Portada de Facebook · Sheday</title>
+<!-- Portada de la página de Facebook: 1640 × 924 (16:9). En celular se ve completa; en
+     escritorio Facebook muestra solo la franja central de ~1640 × 624, por eso todo el
+     texto va en medio. La esquina de abajo a la izquierda queda libre para la foto de
+     perfil. Ver README.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Plus+Jakarta+Sans:wght@500;600&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #2b1226; --bone: #f3e7ee; --pink-soft: #f27bb8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1640px; height: 924px; overflow: hidden; }
+  body {
+    position: relative; color: var(--bone);
+    font-family: "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 48%, #3d1a36 0%, transparent 70%),
+      var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  /* Etiquetas grandes de fondo, solo el contorno y muy tenues */
+  .tag { position: absolute; fill: none; stroke: var(--pink-soft); stroke-width: 2.2; opacity: 0.22; }
+  .tag-r { width: 520px; right: -230px; top: 170px; transform: rotate(14deg); }
+  .tag-l { width: 380px; left: -110px; top: -150px; transform: rotate(-16deg); opacity: 0.14; }
+
+  .content { position: relative; top: -72px; display: flex; flex-direction: column; align-items: center; }
+  .logo { width: 680px; }
+  .tagline {
+    margin-top: 26px; font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500;
+    font-size: 58px; line-height: 1;
+  }
+  .rule { width: 64px; height: 3px; border-radius: 2px; background: var(--pink-soft); margin-top: 28px; }
+  .facts {
+    margin-top: 24px; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; margin-right: -0.22em;
+    color: rgb(243 231 238 / 0.82);
+  }
+</style>
+</head>
+<body>
+  <svg class="tag tag-r" viewBox="90 30 330 455" aria-hidden="true"><path d="M200.7 40.96 H311.3 L409.6 139.26 V446.46 Q409.6 471.04 385.02 471.04 H126.98 Q102.4 471.04 102.4 446.46 V139.26 Z M282.11 114.69 a26.11 26.11 0 1 0 -52.22 0 a26.11 26.11 0 1 0 52.22 0 Z"/></svg>
+  <svg class="tag tag-l" viewBox="90 30 330 455" aria-hidden="true"><path d="M200.7 40.96 H311.3 L409.6 139.26 V446.46 Q409.6 471.04 385.02 471.04 H126.98 Q102.4 471.04 102.4 446.46 V139.26 Z M282.11 114.69 a26.11 26.11 0 1 0 -52.22 0 a26.11 26.11 0 1 0 52.22 0 Z"/></svg>
+
+  <div class="content">
+    <img class="logo" src="../../public/brand/sheday-horizontal-oscuro.svg" alt="Sheday">
+    <div class="tagline">Ropa y accesorios para mujer</div>
+    <div class="rule"></div>
+    <div class="facts">ENTREGA INMEDIATA · PAGO EN EFECTIVO · ATENCIÓN POR WHATSAPP</div>
+  </div>
+</body>
+</html>

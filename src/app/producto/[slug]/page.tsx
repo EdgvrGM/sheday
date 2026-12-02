@@ -81,7 +81,11 @@ export default async function ProductPage(props: PageProps<"/producto/[slug]">) 
 
   return (
     // La talla y el color elegidos los comparten la galería y la compra
-    <ProductSelectionProvider>
+    <ProductSelectionProvider
+      variants={product.product_variants}
+      isPreorder={isPreorder}
+      // Al entrar se ve elegido el color de la portada (la primera foto con color)
+      mainColor={product.product_images.find((i) => i.color)?.color ?? null}>
       <div className="grid gap-6 md:grid-cols-2 md:gap-10">
         <script
           type="application/ld+json"
@@ -89,7 +93,6 @@ export default async function ProductPage(props: PageProps<"/producto/[slug]">) 
         />
         <ProductGallery
           images={product.product_images.map((i) => ({ src: imageUrl(i.path)!, thumb: imageUrl(thumbOrFull(i))!, color: i.color }))}
-          variants={product.product_variants}
           alt={product.name}
         />
 

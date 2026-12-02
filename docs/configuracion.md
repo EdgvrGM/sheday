@@ -1,7 +1,7 @@
 # Sheday: qué hace falta para que todo funcione
 
 Lista de lo que se configura **fuera del código** (Supabase, Meta, Cloudflare), en el orden en que hay que hacerlo.
-Marca cada casilla al terminar. Última revisión: 26 nov 2026.
+Marca cada casilla al terminar. Última revisión: 1 dic 2026.
 
 > **Cada push a `main` despliega a producción** (Cloudflare Workers Builds).
 > Si un paso dice "antes del deploy", hazlo antes de hacer push.
@@ -13,7 +13,7 @@ Marca cada casilla al terminar. Última revisión: 26 nov 2026.
 | Pieza | Estado |
 |---|---|
 | Migraciones 0001 a 0008 | ✅ Aplicadas |
-| Login nuevo (celular + código por WhatsApp) | ⚠️ Desplegado, pero **no funciona** hasta terminar §2 (la tienda aún no es pública) |
+| Login nuevo (celular + código por WhatsApp) | ⏳ Todo configurado (Meta, Cloudflare, Supabase); falta que Meta apruebe la plantilla `sheday_codigo` y probar (§2.4) |
 | Turnstile (anti-bots) | 💤 Listo en el código, apagado |
 | Dominio `sheday.mx` | 💤 Sin comprar |
 
@@ -55,23 +55,24 @@ Supabase genera el código y llama a nuestro hook `/api/auth/send-sms`, que lo m
 **Hasta completar esta sección, en producción no se puede crear cuenta ni entrar con celular** (sí con correo, para las cuentas que tienen uno).
 
 ### 2.1 Meta (WhatsApp Business)
-- [ ] Portafolio de negocio y app en [developers.facebook.com](https://developers.facebook.com) con el producto **WhatsApp**.
-- [ ] Número remitente agregado y verificado.
-- [ ] Plantilla **`sheday_codigo`**: categoría *Autenticación*, botón **"Copiar código"**, idioma **es_MX**, vencimiento de 10 minutos. Espera a que Meta la apruebe.
-- [ ] **Token permanente** de un *usuario del sistema* con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`.
-- [ ] Anota el **Phone Number ID** (WhatsApp → Configuración de la API).
+- [x] Portafolio de negocio y app en [developers.facebook.com](https://developers.facebook.com) con el producto **WhatsApp**. No se configuran webhooks (solo mandamos códigos).
+- [x] Número remitente agregado y verificado: un número **solo para la API** (no puede estar activo en ninguna app de WhatsApp; la "coexistencia" con la app Business solo existe para Tech Providers). Messaging Account ID (WABA): `2122317552504429`.
+- [x] Forma de pago en WhatsApp Manager (cada código se cobra).
+- [ ] Plantilla **`sheday_codigo`**: categoría *Autenticación*, botón **"Copiar código"**, idioma **es_MX**, vencimiento de 10 minutos y período de validez de 10 minutos. Enviada el 1 dic 2026; **en revisión**.
+- [x] **Token permanente** del *usuario del sistema* `sheday-api` (caducidad: nunca) con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`.
+- [x] **Phone Number ID** (WhatsApp → Configuración de la API): `1567946136391182`.
 
 ### 2.2 Cloudflare (Worker `sheday` → Settings → Variables and Secrets, tipo **Secret**)
-- [ ] `WHATSAPP_TOKEN`: el token permanente.
-- [ ] `WHATSAPP_PHONE_NUMBER_ID`: el id del número remitente.
-- [ ] `SEND_SMS_HOOK_SECRET`: lo genera Supabase en el paso 2.3 (empieza con `v1,whsec_`).
+- [x] `WHATSAPP_TOKEN`: el token permanente.
+- [x] `WHATSAPP_PHONE_NUMBER_ID`: el id del número remitente.
+- [x] `SEND_SMS_HOOK_SECRET`: lo genera Supabase en el paso 2.3 (empieza con `v1,whsec_`).
 - Opcionales (ya tienen valor por defecto): `WHATSAPP_TEMPLATE` (`sheday_codigo`), `WHATSAPP_TEMPLATE_LANG` (`es_MX`) y `WHATSAPP_API_VERSION` (`v23.0`).
 
 ### 2.3 Supabase → Authentication
-- [ ] **Auth Hooks → Send SMS**: tipo HTTPS, URL `https://sheday.sheday.workers.dev/api/auth/send-sms` (luego `https://sheday.mx/...`). Copia el secreto que genera y guárdalo en Cloudflare como `SEND_SMS_HOOK_SECRET`.
-- [ ] **Providers → Phone**: activado, con **"Enable phone confirmations"**. El proveedor de SMS (Twilio, etc.) se queda sin llenar: el hook lo reemplaza.
-- [ ] **Vencimiento del código (OTP expiry)**: 600 segundos.
-- [ ] **Rate Limits**: revisa el tope de SMS por hora. Cada código cuesta dinero en Meta.
+- [x] **Auth Hooks → Send SMS**: tipo HTTPS, URL `https://sheday.sheday.workers.dev/api/auth/send-sms` (luego `https://sheday.mx/...`). Copia el secreto que genera y guárdalo en Cloudflare como `SEND_SMS_HOOK_SECRET`.
+- [x] **Providers → Phone**: activado, con **"Enable phone confirmations"**. El proveedor de SMS aparece como Twilio, con sus campos vacíos: no se puede quitar, pero se ignora mientras el hook esté activo.
+- [x] **Vencimiento del código (SMS OTP Expiry)**: 600 segundos (venía en 60).
+- [x] **Rate Limits**: 30 SMS por hora para toda la tienda (lo demás, por defecto). Cada código cuesta dinero en Meta; súbelo si las clientas empiezan a ver "Demasiados intentos".
 
 ### 2.4 Probar
 - [ ] Crea una cuenta con tu celular en `/registro`: debe llegarte el código por WhatsApp.

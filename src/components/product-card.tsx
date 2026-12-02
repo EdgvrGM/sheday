@@ -1,10 +1,10 @@
-import { Shirt } from "lucide-react";
+import { Palette, Shirt } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { formatMoney, productHref } from "@/lib/format";
 import { imageUrl, thumbOrFull } from "@/lib/images";
-import { availableSizes, type CardProduct, isAvailable, isNew } from "@/lib/queries";
+import { availableColors, availableSizes, type CardProduct, isAvailable, isNew } from "@/lib/queries";
 
 const MAX_SIZES = 4;
 
@@ -13,6 +13,7 @@ export function ProductCard({ product, priority }: { product: CardProduct; prior
   const cover = thumbOrFull(product.product_images[0]);
   const available = isAvailable(product);
   const sizes = availableSizes(product);
+  const colorCount = availableColors(product).length;
   const isNewItem = isNew(product);
 
   return (
@@ -40,6 +41,13 @@ export function ProductCard({ product, priority }: { product: CardProduct; prior
             <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-paper">Sobre pedido</span>
           )}
         </div>
+        {/* Sobre la foto, para que se vea al recorrer la grilla: la portada muestra solo un color */}
+        {available && colorCount > 1 && (
+          <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-paper/90 px-2.5 py-0.5 text-xs font-semibold text-ink shadow-sm">
+            <Palette className="size-3.5" aria-hidden />
+            {colorCount} colores
+          </span>
+        )}
         {!available && (
           <div className="absolute inset-0 flex items-center justify-center bg-paper/60">
             <span className="rounded-full bg-ink px-3 py-1 text-sm font-bold text-paper">Agotado</span>

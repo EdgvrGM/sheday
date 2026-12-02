@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Foto de perfil · Sheday</title>
+<!-- Foto de perfil (1080 × 1080; Facebook la recorta en círculo). Rosa por omisión, como
+     el ícono de la app; ?fondo=ciruela da la versión ciruela. Ver README.md -->
+<script>
+  if (new URLSearchParams(location.search).get("fondo") === "ciruela")
+    document.documentElement.classList.add("ciruela");
+</script>
+<style>
+  * { margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: #e4007c; }
+  body { display: grid; place-items: center; }
+  /* El ícono de la app trae su propio cuadro rosa del mismo color que el fondo, así
+     que no se nota; la etiqueta queda en ~62 % de la altura, a salvo del círculo. */
+  img { width: 800px; height: 800px; }
+  .ciruela-img { display: none; }
+  html.ciruela, html.ciruela body { background: #2b1226; }
+  html.ciruela .rosa-img { display: none; }
+  html.ciruela .ciruela-img { display: block; }
+</style>
+</head>
+<body>
+  <img class="rosa-img" src="../logo/8-etiqueta-sd/sheday-icono-app.svg" alt="Sheday">
+  <img class="ciruela-img" src="../logo/8-etiqueta-sd/sheday-icono.svg" alt="Sheday">
+</body>
+</html>

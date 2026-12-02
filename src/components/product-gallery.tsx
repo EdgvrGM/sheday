@@ -1,13 +1,13 @@
 "use client";
 
-import { Shirt } from "lucide-react";
+import { Expand, Shirt } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { imagesForColor } from "@/lib/images";
-import type { ProductVariant } from "@/lib/types";
 
-import { resolveSelection, useProductSelection } from "./product-selection";
+import { PhotoViewer } from "./photo-viewer";
+import { useProductSelection } from "./product-selection";
 import { cn } from "./ui";
 
 type GalleryImage = { src: string; thumb: string; color?: string | null };
@@ -16,17 +16,8 @@ type GalleryImage = { src: string; thumb: string; color?: string | null };
  * Galería del producto: si sus fotos tienen color (0008), muestra las del color
  * elegido más las de todos los colores.
  */
-export function ProductGallery({
-  images,
-  variants,
-  alt,
-}: {
-  images: GalleryImage[];
-  variants: Pick<ProductVariant, "size" | "color">[];
-  alt: string;
-}) {
-  const { size, color } = useProductSelection();
-  const { effectiveColor } = resolveSelection(variants, size, color);
+export function ProductGallery({ images, alt }: { images: GalleryImage[]; alt: string }) {
+  const { effectiveColor } = useProductSelection();
   const shown = imagesForColor(images, effectiveColor);
   // La key reinicia el carrusel (vuelve a la primera foto) al cambiar de color
   return <Carousel key={shown.map((i) => i.src).join("|")} images={shown} alt={alt} />;
@@ -35,6 +26,8 @@ export function ProductGallery({
 /** Carrusel deslizable en celular; miniaturas en escritorio. */
 function Carousel({ images, alt }: { images: GalleryImage[]; alt: string }) {
   const [index, setIndex] = useState(0);
+  /** Foto con la que se abrió el visor a pantalla completa (null = cerrado). */
+  const [viewerAt, setViewerAt] = useState<number | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
 
   if (images.length === 0) {
@@ -58,7 +51,12 @@ function Carousel({ images, alt }: { images: GalleryImage[]; alt: string }) {
           onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
           className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto md:rounded-xl">
           {images.map(({ src }, i) => (
-            <div key={src} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-surface">
+            <button
+              key={src}
+              type="button"
+              onClick={() => setViewerAt(i)}
+              aria-label={`Ampliar foto ${i + 1}`}
+              className="relative aspect-[4/5] w-full shrink-0 cursor-zoom-in snap-center bg-surface">
               <Image
                 src={src}
                 alt={`${alt} — foto ${i + 1}`}
@@ -67,9 +65,13 @@ function Carousel({ images, alt }: { images: GalleryImage[]; alt: string }) {
                 priority={i === 0}
                 className="object-cover"
               />
-            </div>
+            </button>
           ))}
         </div>
+        {/* Pista de que la foto se puede ampliar */}
+        <span className="pointer-events-none absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-paper/80 text-ink shadow-sm">
+          <Expand className="size-4" aria-hidden />
+        </span>
         {images.length > 1 && (
           <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:hidden">
             {images.map(({ src }, i) => (
@@ -94,6 +96,20 @@ function Carousel({ images, alt }: { images: GalleryImage[]; alt: string }) {
             </button>
           ))}
         </div>
+      )}
+      {viewerAt != null && (
+        <PhotoViewer
+          images={images}
+          alt={alt}
+          start={viewerAt}
+          onClose={(i) => {
+            setViewerAt(null);
+            // La galería queda en la foto que se veía en el visor
+            setIndex(i);
+            const el = scroller.current;
+            if (el) el.scrollTo({ left: i * el.clientWidth });
+          }}
+        />
       )}
     </div>
   );

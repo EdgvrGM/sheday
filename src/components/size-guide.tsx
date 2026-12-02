@@ -167,21 +167,33 @@ type Line = { d: string; x: number; y: number };
  * número. Pretina (de x 50 a 150) si `band`; bragueta y botón si `fly`.
  * Solo hace falta la línea de las medidas que la prenda tiene en FIGURES.
  */
-const FIGURE_ART: Partial<
-  Record<
-    Figure,
-    {
-      viewBox: string;
-      className: string;
-      body: string;
-      band: boolean;
-      fly: boolean;
-      /** Costuras de adorno (sin relleno). */
-      details?: string;
-      lines: Partial<Record<Measure, Line>>;
-    }
-  >
-> = {
+interface FigureArt {
+  viewBox: string;
+  className: string;
+  body: string;
+  band: boolean;
+  fly: boolean;
+  /** Costuras de adorno (sin relleno). */
+  details?: string;
+  lines: Partial<Record<Measure, Line>>;
+}
+
+const SHORTS_ART: FigureArt = {
+  viewBox: "0 0 190 190",
+  className: "h-44",
+  body: "M50 36 L38 170 L94 176 L100 118 L106 176 L162 170 L150 36 Z",
+  band: true,
+  fly: true,
+  lines: {
+    cintura: { d: "M50 12 H150 M50 8 V16 M150 8 V16", x: 170, y: 12 },
+    cadera: { d: "M45.5 88 H154.5 M45.5 84 V92 M154.5 84 V92", x: 172, y: 88 },
+    entrepierna: { d: "M107 121 L112 173 M103 121 H111 M108 173 H116", x: 130, y: 150 },
+    largo: { d: "M40 22 L28 172 M36 22 H44 M24 172 H32", x: 17, y: 97 },
+    muslo: { d: "M42 130 H98 M42 126 V134 M98 126 V134", x: 70, y: 148 },
+  },
+};
+
+const FIGURE_ART: Partial<Record<Figure, FigureArt>> = {
   pants: {
     viewBox: "0 0 190 256",
     className: "h-56",
@@ -197,20 +209,9 @@ const FIGURE_ART: Partial<
     },
   },
   // Falda short: misma pretina, pierna corta
-  shorts: {
-    viewBox: "0 0 190 190",
-    className: "h-44",
-    body: "M50 36 L38 170 L94 176 L100 118 L106 176 L162 170 L150 36 Z",
-    band: true,
-    fly: true,
-    lines: {
-      cintura: { d: "M50 12 H150 M50 8 V16 M150 8 V16", x: 170, y: 12 },
-      cadera: { d: "M45.5 88 H154.5 M45.5 84 V92 M154.5 84 V92", x: 172, y: 88 },
-      entrepierna: { d: "M107 121 L112 173 M103 121 H111 M108 173 H116", x: 130, y: 150 },
-      largo: { d: "M40 22 L28 172 M36 22 H44 M24 172 H32", x: 17, y: 97 },
-      muslo: { d: "M42 130 H98 M42 126 V134 M98 126 V134", x: 70, y: 148 },
-    },
-  },
+  shorts: SHORTS_ART,
+  // Short de resorte: el mismo dibujo, sin bragueta
+  short: { ...SHORTS_ART, fly: false },
   // Falda en A, con el dobladillo curvo
   skirt: {
     viewBox: "0 0 190 215",
@@ -222,6 +223,33 @@ const FIGURE_ART: Partial<
       cintura: { d: "M50 12 H150 M50 8 V16 M150 8 V16", x: 170, y: 12 },
       cadera: { d: "M46.5 70 H153.5 M46.5 66 V74 M153.5 66 V74", x: 172, y: 70 },
       largo: { d: "M40 22 L24 198 M36 22 H44 M20 198 H28", x: 14, y: 110 },
+    },
+  },
+  // Minifalda: la misma pretina, recta, ajustada y corta
+  miniSkirt: {
+    viewBox: "0 0 190 160",
+    className: "h-40",
+    body: "M50 36 Q46 80 46 140 Q100 146 154 140 Q154 80 150 36 Z",
+    band: true,
+    fly: false,
+    lines: {
+      cintura: { d: "M50 12 H150 M50 8 V16 M150 8 V16", x: 170, y: 12 },
+      cadera: { d: "M47.5 72 H152.5 M47.5 68 V76 M152.5 68 V76", x: 170, y: 72 },
+      largo: { d: "M34 22 V142 M30 22 H38 M30 142 H38", x: 18, y: 82 },
+    },
+  },
+  // Braguita de bikini: orilla de arriba recta y piernas cortadas hacia la entrepierna
+  bikiniBottom: {
+    viewBox: "0 0 196 136",
+    className: "h-32",
+    body: "M44 40 H156 L152 52 Q126 72 114 118 H96 Q84 72 58 52 Z",
+    band: false,
+    fly: false,
+    // Costura de la orilla de arriba
+    details: "M45 46 H155",
+    lines: {
+      cintura: { d: "M44 24 H156 M44 20 V28 M156 20 V28", x: 174, y: 24 },
+      largo: { d: "M28 40 V118 M24 40 H32 M24 118 H32", x: 14, y: 79 },
     },
   },
   // Top de manga larga, de frente
@@ -270,6 +298,114 @@ const FIGURE_ART: Partial<
       largo: { d: "M44 8 V188 M40 8 H48 M40 188 H48", x: 30, y: 98 },
     },
   },
+  // Top halter con olán: copas en triángulo atadas al cuello, banda bajo el busto y olán con vuelo
+  peplumTop: {
+    viewBox: "0 0 190 186",
+    className: "h-44",
+    body: "M86 40 L64 110 L64 118 Q52 146 40 170 Q105 182 170 170 Q158 146 146 118 L146 110 L124 40 L105 102 Z",
+    band: false,
+    fly: false,
+    // Tirantes atados al cuello, banda y pliegues del olán
+    details:
+      "M86 40 L100 12 M124 40 L110 12 M100 11 A5 3.5 0 1 0 110 11 A5 3.5 0 1 0 100 11 M103 14 L100 28 M107 14 L110 28 M64 110 H146 M64 118 H146 M82 122 L72 170 M105 122 V176 M128 122 L138 170",
+    lines: {
+      pecho: { d: "M68 96 H142 M68 92 V100 M142 92 V100", x: 160, y: 96 },
+      largo: { d: "M28 40 V172 M24 40 H32 M24 172 H32", x: 14, y: 106 },
+    },
+  },
+  // Top halter de pico: tirantes atados al cuello, frunce al centro, costados cortos y punta abajo
+  kerchiefTop: {
+    viewBox: "0 0 196 186",
+    className: "h-44",
+    body: "M72 38 Q92 40 105 54 Q118 40 138 38 L156 72 L156 94 L105 176 L54 94 L54 72 Z",
+    band: false,
+    fly: false,
+    // Tirantes con su nudo y el frunce del centro
+    details:
+      "M74 38 L100 12 M136 38 L110 12 M100 11 A5 3.5 0 1 0 110 11 A5 3.5 0 1 0 100 11 M103 14 L100 28 M107 14 L110 28 M105 56 Q100 66 105 76",
+    lines: {
+      pecho: { d: "M54 84 H156 M54 80 V88 M156 80 V88", x: 105, y: 102 },
+      largo: { d: "M28 38 V176 M24 38 H32 M24 176 H32", x: 14, y: 107 },
+      costado: { d: "M170 72 V94 M166 72 H174 M166 94 H174", x: 184, y: 83 },
+    },
+  },
+  // Top halter con abertura: escote en V, banda bajo el busto y dos paneles largos abiertos al centro
+  splitHalterTop: {
+    viewBox: "28 0 170 196",
+    className: "h-48",
+    body: "M96 10 H114 L140 66 L138 96 L138 110 L146 186 L64 186 L72 110 L72 96 L70 66 Z",
+    band: false,
+    fly: false,
+    // Escote en V, banda y abertura del frente
+    details: "M99 11 L105 92 L111 11 M72 96 H138 M72 110 H138 M105 110 V186",
+    lines: {
+      pecho: { d: "M71 72 H139 M71 68 V76 M139 68 V76", x: 87, y: 84 },
+      cintura: { d: "M72 103 H138 M72 99 V107 M138 99 V107", x: 153, y: 103 },
+      largo: { d: "M168 10 V186 M164 10 H172 M164 186 H172", x: 182, y: 140 },
+      costado: { d: "M56 96 V110 M52 96 H60 M52 110 H60", x: 43, y: 103 },
+    },
+  },
+  // Camisa sin mangas: cuello de camisa, escote en V hasta el primer botón, botones y dos puntas abajo
+  vestShirt: {
+    viewBox: "10 0 180 186",
+    className: "h-48",
+    body: "M88 24 L62 30 L56 42 Q64 58 66 74 L66 150 L102 176 L105 170 L108 176 L144 150 L144 74 Q146 58 154 42 L148 30 L122 24 L105 100 Z",
+    band: false,
+    fly: false,
+    // Cuello, aletilla y botones
+    details:
+      "M88 24 L76 38 L93 60 M122 24 L134 38 L117 60 M105 100 V170 M103.5 115 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0 M103.5 130 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0 M103.5 145 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0 M103.5 160 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0",
+    lines: {
+      hombro: { d: "M62 16 H148 M62 12 V20 M148 12 V20", x: 166, y: 16 },
+      pecho: { d: "M66 82 H144 M66 78 V86 M144 78 V86", x: 84, y: 100 },
+      largo: { d: "M40 24 V176 M36 24 H44 M36 176 H44", x: 26, y: 100 },
+    },
+  },
+  // Top de un hombro: tirante anudado, escote en diagonal, cuerpo ajustado y dobladillo en diagonal
+  asymTop: {
+    viewBox: "10 0 180 196",
+    className: "h-48",
+    body: "M66 22 L84 18 L148 60 Q153 92 146 122 Q150 138 152 152 L62 184 Q65 150 62 128 Q55 94 61 60 Q60 38 66 22 Z",
+    band: false,
+    fly: false,
+    // Nudo del tirante y la orilla que se cruza abajo
+    details: "M70 21 L64 9 M80 19 L86 8 M64 152 L148 130",
+    lines: {
+      pecho: { d: "M59 78 H151 M59 74 V82 M151 74 V82", x: 105, y: 96 },
+      largo: { d: "M40 18 V184 M36 18 H44 M36 184 H44", x: 26, y: 100 },
+    },
+  },
+  // Top de un hombro con manga: escote en diagonal, una manga acampanada y dobladillo en diagonal
+  oneSleeveTop: {
+    viewBox: "0 0 210 166",
+    className: "h-40",
+    body: "M50 56 L112 22 L130 26 Q154 46 178 82 Q164 96 150 100 L146 52 Q152 80 150 112 L52 152 Q48 110 50 56 Z",
+    band: false,
+    fly: false,
+    // Costura de la manga
+    details: "M130 26 L146 52",
+    lines: {
+      pecho: { d: "M50 66 H148 M50 62 V70 M148 62 V70", x: 96, y: 84 },
+      largo: { d: "M30 22 V152 M26 22 H34 M26 152 H34", x: 16, y: 88 },
+      manga: { d: "M136 21 L184 77 M133 23.6 L139 18.4 M181 79.6 L187 74.4", x: 172, y: 40 },
+      puno: { d: "M182 88 L154 106", x: 176, y: 108 },
+    },
+  },
+  // Blusa de un hombro: escote en diagonal, capa que cae del hombro y cuerpo corto fruncido
+  oneShoulder: {
+    viewBox: "10 0 190 196",
+    className: "h-48",
+    body: "M70 22 Q48 30 40 60 L22 178 Q40 188 58 178 Q62 120 70 72 Z M70 22 L84 18 L140 60 Q143 96 141 132 L69 132 Q67 96 70 22 Z",
+    band: false,
+    fly: false,
+    // Orilla de la capa sobre el cuerpo y frunces
+    details: "M84 18 Q78 44 70 72 M72 100 Q105 106 140 100 M72 114 Q105 120 141 114",
+    lines: {
+      pecho: { d: "M70 72 H141 M70 68 V76 M141 68 V76", x: 105, y: 86 },
+      cintura: { d: "M69 126 H141 M69 122 V130 M141 122 V130", x: 105, y: 146 },
+      largo: { d: "M160 60 V132 M156 60 H164 M156 132 H164", x: 178, y: 96 },
+    },
+  },
   // Vestido de tirantes: corpiño ajustado, costura en la cintura y falda en A
   dress: {
     viewBox: "-20 0 230 225",
@@ -313,6 +449,22 @@ const FIGURE_ART: Partial<
     lines: {
       pecho: { d: "M71 72 H139 M71 68 V76 M139 68 V76", x: 105, y: 87 },
       cintura: { d: "M79 108 H131 M79 104 V112 M131 104 V112", x: 150, y: 108 },
+      largo: { d: "M20 8 V198 M16 8 H24 M16 198 H24", x: 6, y: 105 },
+    },
+  },
+  // Vestido halter en V: tirantes al cuello, escote en V profundo, cintura fruncida y falda con olán
+  dressHalterV: {
+    viewBox: "-20 0 230 215",
+    className: "h-52",
+    body: "M94 8 H116 L140 62 Q138 82 132 100 L130 116 L170 194 Q105 210 40 194 L80 116 L78 100 Q72 82 70 62 Z",
+    band: false,
+    fly: false,
+    // Escote en V, fruncido de la cintura y costura del olán
+    details: "M98 9 L105 76 L112 9 M78 100 H132 M79 108 H131 M80 116 H130 M58 160 Q105 168 152 160",
+    lines: {
+      pecho: { d: "M71 70 H139 M71 66 V74 M139 66 V74", x: 105, y: 87 },
+      cintura: { d: "M79 108 H131 M79 104 V112 M131 104 V112", x: 150, y: 108 },
+      cadera: { d: "M72 132 H138 M72 128 V136 M138 128 V136", x: 156, y: 132 },
       largo: { d: "M20 8 V198 M16 8 H24 M16 198 H24", x: 6, y: 105 },
     },
   },

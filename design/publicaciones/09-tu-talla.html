@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Encuentra tu talla · Sheday</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+  .post { padding-top: 90px; }
+  .eyebrow { font-size: 34px; }
+  h1 { font-size: 112px; margin-top: 18px; }
+  .rule { margin-top: 32px; }
+  .main { margin-top: 56px; width: 100%; padding: 0 80px; display: grid; grid-template-columns: 330px 1fr; gap: 60px; align-items: center; }
+  .figure svg { width: 330px; height: 640px; overflow: visible; display: block; }
+  .figure .body { fill: var(--surface); stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .figure .tape { fill: none; stroke: var(--brand); stroke-width: 4; vector-effect: non-scaling-stroke; }
+  .figure .mk circle { fill: var(--ink); }
+  .figure .mk text { fill: var(--paper); font: 700 9px "Plus Jakarta Sans", sans-serif; }
+  .list { display: flex; flex-direction: column; gap: 40px; }
+  .item { display: grid; grid-template-columns: 64px 1fr; gap: 24px; align-items: start; }
+  .item .n { width: 64px; height: 64px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 28px; }
+  .item b { font-size: 36px; font-weight: 700; display: block; }
+  .item span { font-size: 28px; line-height: 1.4; color: var(--muted); display: block; margin-top: 6px; }
+  .tips { margin-top: auto; width: 100%; background: var(--surface); padding: 42px 80px 50px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .tips p { font-size: 26px; line-height: 1.45; font-weight: 500; max-width: 640px; }
+  .foot-logo { height: 46px; }
+</style>
+</head>
+<body>
+<main class="post">
+  <div class="eyebrow">Guía rápida</div>
+  <h1 class="display">Encuentra tu talla</h1>
+  <div class="rule"></div>
+  <div class="main">
+    <div class="figure">
+      <svg viewBox="22 4 84 240" aria-hidden="true">
+        <path class="body" d="M54 36 L54 44 Q38 46 34 56 L27 112 L33 114 L39 72 Q44 90 46 104 Q34 124 36 144 Q40 190 47 238 L56 238 L59 160 L61 160 L64 238 L73 238 Q80 190 84 144 Q86 124 74 104 Q76 90 81 72 L87 114 L93 112 L86 56 Q82 46 66 44 L66 36 Z"/>
+        <path class="body" d="M73 22 A13 13 0 1 0 47 22 A13 13 0 1 0 73 22"/>
+        <path class="tape" d="M41 82 A19 4 0 1 0 79 82 A19 4 0 1 0 41 82"/>
+        <path class="tape" d="M46 104 A14 3.5 0 1 0 74 104 A14 3.5 0 1 0 46 104"/>
+        <path class="tape" d="M36 138 A24 4.5 0 1 0 84 138 A24 4.5 0 1 0 36 138"/>
+        <g class="mk"><circle cx="100" cy="82" r="7"/><text x="100" y="82" text-anchor="middle" dominant-baseline="central">1</text></g>
+        <g class="mk"><circle cx="100" cy="104" r="7"/><text x="100" y="104" text-anchor="middle" dominant-baseline="central">2</text></g>
+        <g class="mk"><circle cx="100" cy="138" r="7"/><text x="100" y="138" text-anchor="middle" dominant-baseline="central">3</text></g>
+      </svg>
+    </div>
+    <div class="list">
+      <div class="item"><span class="n">1</span><div><b>Pecho</b><span>Alrededor de tu busto, en la parte más llena.</span></div></div>
+      <div class="item"><span class="n">2</span><div><b>Cintura</b><span>Tu cintura natural, en la parte más angosta.</span></div></div>
+      <div class="item"><span class="n">3</span><div><b>Cadera</b><span>Tus caderas, en la parte más ancha.</span></div></div>
+    </div>
+  </div>
+  <div class="tips">
+    <p>Mídete con una cinta flexible, sin apretar. Luego compara con la <b>guía de tallas</b> que trae cada prenda en la tienda.</p>
+    <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+  </div>
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

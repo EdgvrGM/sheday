@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Ya abrimos · Sheday</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+  .post { padding-top: 70px; }
+  /* Letrero colgante de "Abierto" */
+  .sign-wrap { position: relative; width: 640px; height: 470px; }
+  .sign-wrap svg.strings { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .strings path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .strings circle { fill: var(--ink); }
+  .sign {
+    position: absolute; left: 50%; top: 190px; transform: translateX(-50%) rotate(-3deg);
+    width: 600px; height: 240px; border-radius: 12px; background: var(--ink); color: var(--bone);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    box-shadow: 0 24px 40px -24px rgb(43 18 38 / 0.6);
+  }
+  .sign .eyebrow { font-size: 68px; }
+  .sign .caps { font-size: 19px; color: var(--pink-soft); }
+  .sign::before, .sign::after {
+    content: ""; position: absolute; top: 18px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--paper);
+  }
+  .sign::before { left: 74px; } .sign::after { right: 74px; }
+  .spark { position: absolute; }
+  h1 { font-size: 164px; margin-top: 72px; }
+  .sub { margin-top: 30px; font-size: 38px; text-align: center; line-height: 1.35; max-width: 820px; font-weight: 500; }
+  .cta { margin-top: 54px; height: 84px; padding: 0 46px; font-size: 28px; gap: 14px; }
+  .foot-logo { margin-top: auto; margin-bottom: 70px; }
+</style>
+</head>
+<body>
+<main class="post">
+  <div class="sign-wrap">
+    <svg class="strings" viewBox="0 0 640 470" aria-hidden="true">
+      <circle cx="320" cy="30" r="10"/>
+      <path d="M320 30 L130 214 M320 30 L510 202"/>
+    </svg>
+    <div class="sign">
+      <div class="eyebrow">Abierto</div>
+      <div class="caps">Ropa y accesorios para mujer</div>
+    </div>
+    <span class="spark" data-icon="sparkle" style="left:10px; top:110px; width:56px; height:56px"></span>
+    <span class="spark" data-icon="sparkle" style="right:0; top:60px; width:36px; height:36px"></span>
+  </div>
+  <h1 class="display">¡Ya abrimos!</h1>
+  <p class="sub balance">Entra a la tienda, elige tus piezas y te las llevamos a tu puerta.</p>
+  <span class="pill pill-ink cta">Visita la tienda · enlace en la publicación</span>
+  <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

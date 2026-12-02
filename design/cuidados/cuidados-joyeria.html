@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Cuidados de joyería · Sheday</title>
+<!-- Hoja de cuidados para redes: cuadrada (1080 × 1080) o vertical con ?formato=vertical (1080 × 1920).
+     Para regenerar los PNG ver README.md -->
+<script>
+  if (new URLSearchParams(location.search).get("formato") === "vertical")
+    document.documentElement.classList.add("vertical");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Plus+Jakarta+Sans:wght@500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2b1226;
+    --muted: #6b5763;
+    --line: #ebdde4;
+    --brand: #c4006a;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; background: var(--paper); overflow: hidden; }
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    position: relative;
+    width: 1080px; height: 1080px;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 76px 80px 70px;
+  }
+  .sheet > * { flex-shrink: 0; }
+  .sheet::before {
+    content: ""; position: absolute; inset: 28px;
+    border: 1.5px solid var(--line); border-radius: 12px; pointer-events: none;
+  }
+  .eyebrow {
+    font-family: "Bodoni Moda", serif; font-weight: 500;
+    font-size: 54px; letter-spacing: 0.32em; margin-right: -0.32em;
+    line-height: 1;
+  }
+  .title {
+    font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 500;
+    font-size: 112px; line-height: 1; margin-top: 4px;
+  }
+  .rule { width: 56px; height: 3px; border-radius: 2px; background: var(--brand); margin-top: 22px; }
+
+  .grid {
+    margin-top: 44px; width: 100%;
+    display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px;
+  }
+  .tip { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .tip p { font-size: 26px; font-weight: 500; line-height: 1.34; max-width: 270px; text-wrap: balance; }
+  .tip svg { width: 108px; height: 108px; flex: none; }
+  .divider { grid-column: 1 / -1; height: 1.5px; background: var(--line); margin: 28px 0; }
+  .row2 .tip { flex-direction: column-reverse; }
+
+  .closing { margin-top: auto; font-size: 22px; color: var(--muted); font-weight: 500; }
+  .logo { height: 62px; margin-top: 26px; }
+
+  /* Vertical (historias y estados): lista de un renglón por cuidado, con
+     márgenes amplios arriba y abajo para que no la tape la interfaz. */
+  html.vertical, html.vertical body, html.vertical .sheet { height: 1920px; }
+  html.vertical .sheet { padding: 220px 120px 190px; }
+  html.vertical .eyebrow { font-size: 62px; }
+  html.vertical .title { font-size: 132px; margin-top: 6px; }
+  html.vertical .rule { width: 72px; margin-top: 28px; }
+  html.vertical .grid { grid-template-columns: 1fr; margin-top: 0; }
+  html.vertical .grid:first-of-type { margin-top: 48px; }
+  html.vertical .divider { display: none; }
+  html.vertical .tip, html.vertical .row2 .tip {
+    flex-direction: row; text-align: left; gap: 44px;
+    padding: 26px 0; border-top: 1.5px solid var(--line);
+  }
+  html.vertical .grid:first-of-type .tip:first-child { border-top: 0; }
+  html.vertical .tip p { font-size: 36px; max-width: 640px; }
+  html.vertical .tip svg { width: 116px; height: 116px; }
+  html.vertical .closing { font-size: 30px; padding-top: 40px; }
+  html.vertical .logo { height: 84px; margin-top: 34px; }
+
+  svg .s { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .gap { fill: none; stroke: var(--paper); stroke-width: 5.5; stroke-linecap: round; }
+  svg .fp { fill: var(--paper); }
+  svg .accent { fill: var(--brand); stroke: none; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="eyebrow">CUIDADOS</div>
+  <div class="title">chapa de oro</div>
+  <div class="rule"></div>
+
+  <section class="grid">
+    <!-- Fila 1: ícono arriba -->
+    <div class="tip">
+      <!-- Bolsita de joyería -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="s" d="M17 17.5C10.5 24 9 33 11.5 38.5 13 41.5 15.5 43 19 43h10c3.5 0 6-1.5 7.5-4.5C39 33 37.5 24 31 17.5"/>
+        <path class="s" d="M17 17.5c-1-3-2.6-5.4-4.5-7 3.8.8 7.6 1.2 11.5 1.2s7.7-.4 11.5-1.2c-1.9 1.6-3.5 4-4.5 7"/>
+        <path class="s" d="M16.5 17.5h15"/>
+        <path class="s" d="M24 17.5c-3 2.5-6 3.2-7.5 2.2M24 17.5c3 2.5 6 3.2 7.5 2.2M24 17.5l-2.5 6M24 17.5l2.5 6"/>
+      </svg>
+      <p>Guárdalos en un lugar seco y por separado</p>
+    </div>
+    <div class="tip">
+      <!-- Gota tachada -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="s" d="M24 6s-11 12.5-11 21.5a11 11 0 0 0 22 0C35 18.5 24 6 24 6z"/>
+        <path class="gap" d="M10 40 38 8"/>
+        <path class="s" d="M10 40 38 8"/>
+      </svg>
+      <p>Mantenlos lejos de la humedad</p>
+    </div>
+    <div class="tip">
+      <!-- Perfume tachado -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect class="s" x="19" y="5" width="10" height="6" rx="1.2"/>
+        <path class="s" d="M21.5 11v4.5M26.5 11v4.5"/>
+        <rect class="s" x="12" y="15.5" width="24" height="26.5" rx="4"/>
+        <rect class="s" x="18" y="23.5" width="12" height="10" rx="1.2"/>
+        <path class="gap" d="M8 42 40 8"/>
+        <path class="s" d="M8 42 40 8"/>
+      </svg>
+      <p>No apliques perfume ni crema directo sobre ellos</p>
+    </div>
+
+    <div class="divider"></div>
+  </section>
+
+  <section class="grid row2" style="margin-top:0">
+    <!-- Fila 2: texto arriba, ícono abajo -->
+    <div class="tip">
+      <!-- Anillo con destellos -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="s" cx="22" cy="31" r="11"/>
+        <circle class="s" cx="22" cy="31" r="8"/>
+        <path class="s fp" d="M18 15.5 20 12h4l2 3.5-4 4.5z"/>
+        <path class="s" d="M18 15.5h8"/>
+        <path class="accent" d="M38 5c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6z"/>
+        <path class="accent" d="M40.5 22c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>
+      </svg>
+      <p>Límpialos seguido con un paño suave y seco</p>
+    </div>
+    <div class="tip">
+      <!-- Luna -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="s" d="M27 8.6A16 16 0 1 0 39.4 31 13 13 0 0 1 27 8.6z"/>
+        <path class="s" d="M37 9.5v5M34.5 12h5"/>
+        <circle class="accent" cx="42" cy="20" r="1.4"/>
+      </svg>
+      <p>Quítatelos antes de dormir</p>
+    </div>
+    <div class="tip">
+      <!-- Regadera -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="s" d="M11 43V14a6 6 0 0 1 6-6h7a6 6 0 0 1 6 6v1"/>
+        <path class="s" d="M22 22a8 7 0 0 1 16 0z"/>
+        <path class="s" d="M25 26.5l-1 3M30 26.5v3.5M35 26.5l1 3M24 33.5l-1 3M30 34.5V38M36 33.5l1 3"/>
+      </svg>
+      <p>Quítatelos para bañarte, nadar o hacer ejercicio</p>
+    </div>
+  </section>
+
+  <p class="closing">Así conservan su brillo por más tiempo.</p>
+  <img class="logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+</body>
+</html>

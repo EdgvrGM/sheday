@@ -26,7 +26,7 @@ function sortChildren(p: Product): Product {
 /** Lo que necesita una tarjeta del catálogo (sin descripción y solo la portada). */
 export type CardProduct = Pick<Product, "id" | "name" | "price" | "mode" | "category_id" | "created_at"> & {
   product_images: ProductImage[];
-  product_variants: Pick<ProductVariant, "id" | "size" | "stock">[];
+  product_variants: Pick<ProductVariant, "id" | "size" | "color" | "stock">[];
 };
 
 export interface CatalogFilters {
@@ -50,7 +50,7 @@ function searchTerm(q: string | undefined): string {
 export async function fetchCatalog(sb: SupabaseClient, f: CatalogFilters = {}): Promise<CardProduct[]> {
   let q = sb
     .from("products")
-    .select("id, name, price, mode, category_id, created_at, product_images(*), product_variants(id, size, stock)")
+    .select("id, name, price, mode, category_id, created_at, product_images(*), product_variants(id, size, color, stock)")
     .eq("is_active", true)
     .order("created_at", { ascending: false })
     .order("sort_order", { referencedTable: "product_images" })
@@ -212,6 +212,12 @@ export function newSince(now = Date.now()): string {
 export function availableSizes(p: StockInfo): string[] {
   const sizes = p.product_variants.filter((v) => p.mode === "preorder" || v.stock > 0).map((v) => v.size);
   return [...new Set(sizes)];
+}
+
+/** Colores que se pueden pedir ahora (sin repetir; "" = la prenda no tiene color). */
+export function availableColors(p: { mode: ProductMode; product_variants: { color: string; stock: number }[] }): string[] {
+  const colors = p.product_variants.filter((v) => p.mode === "preorder" || v.stock > 0).map((v) => v.color);
+  return [...new Set(colors.filter(Boolean))];
 }
 
 export function isAvailable(p: StockInfo): boolean {

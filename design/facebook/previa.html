@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Vista previa Facebook · Sheday</title>
+<!-- Simulación aproximada de cómo recorta Facebook la portada y la foto de perfil.
+     Solo para revisar; no se sube. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1400px; background: #f0f2f5; font-family: system-ui, sans-serif; color: #1c1e21; padding: 40px; display: flex; gap: 48px; align-items: flex-start; }
+  h2 { font-size: 18px; margin-bottom: 14px; color: #65676b; font-weight: 600; }
+  .desk { width: 860px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+  .desk .cover { width: 860px; height: 327px; background: url(portada.png) center / cover; }
+  .desk .bar { position: relative; height: 130px; padding: 20px 0 0 232px; }
+  .desk .pic { position: absolute; left: 32px; top: -84px; width: 176px; height: 176px; }
+  .phone { width: 390px; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+  .phone .cover { width: 390px; height: 219px; background: url(portada.png) center / cover; }
+  .phone .bar { position: relative; height: 170px; padding: 100px 16px 0; }
+  .phone .pic { position: absolute; left: 16px; top: -80px; width: 168px; height: 168px; }
+  .pic { border-radius: 50%; border: 5px solid #fff; background: url(perfil.png) center / cover; }
+  .name { font-size: 30px; font-weight: 700; }
+  .meta { font-size: 15px; color: #65676b; margin-top: 4px; }
+  .phone .name { font-size: 24px; }
+</style>
+</head>
+<body>
+  <div>
+    <h2>Escritorio</h2>
+    <div class="desk"><div class="cover"></div><div class="bar"><div class="pic"></div><div class="name">Sheday</div><div class="meta">Tienda de ropa</div></div></div>
+  </div>
+  <div>
+    <h2>Celular</h2>
+    <div class="phone"><div class="cover"></div><div class="bar"><div class="pic"></div><div class="name">Sheday</div><div class="meta">Tienda de ropa</div></div></div>
+  </div>
+</body>
+</html>

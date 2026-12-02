@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Llegó · Sheday</title>
+<!-- Plantilla. Parámetros: ?foto=fotos/x.jpg&dia=hoy&nombre=…&precio=…&tallas=CH,M,G -->
+<link rel="stylesheet" href="comun.css">
+<style>
+  .photo { width: 1080px; height: 960px; }
+  .photo .placeholder [data-garment] { width: 340px; height: 480px; }
+  .band {
+    flex: 1; width: 100%; background: var(--surface); padding: 46px 70px 0;
+    display: flex; flex-direction: column;
+  }
+  .row { display: flex; align-items: center; gap: 22px; }
+  .pill-brand { height: 46px; padding: 0 22px; font-size: 21px; letter-spacing: 0.08em; }
+  .when { font-size: 76px; }
+  .name { margin-top: 26px; font-size: 34px; font-weight: 600; }
+  .bottom { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 40px; font-weight: 700; }
+  .sizes { display: flex; gap: 10px; }
+  .sizes span {
+    min-width: 58px; height: 50px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--ink);
+    display: grid; place-items: center; font-size: 21px; font-weight: 700;
+  }
+  .foot-logo { position: absolute; right: 70px; bottom: 48px; height: 40px; }
+  .corner { position: absolute; left: 70px; bottom: 54px; font-size: 22px; }
+</style>
+</head>
+<body>
+<main class="post">
+  <div class="photo" data-photo="foto">
+    <div class="placeholder"><span data-garment="dressHalter"></span>Tu foto aquí</div>
+  </div>
+  <section class="band">
+    <div class="row">
+      <span class="pill pill-brand">NUEVO</span>
+      <span class="when display">Llegó <span data-param="dia">hoy</span></span>
+    </div>
+    <div class="name" data-param="nombre">Vestido halter</div>
+    <div class="bottom">
+      <span class="price" data-param="precio">$389</span>
+      <span class="sizes" data-list="tallas" data-default="CH,M,G"></span>
+    </div>
+  </section>
+  <span class="corner muted">Pídelo por WhatsApp o en la tienda</span>
+  <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

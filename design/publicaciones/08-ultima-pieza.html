@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Solo queda 1 · Sheday</title>
+<!-- Plantilla. Parámetros: ?foto=…&nombre=…&talla=…&precio=… -->
+<link rel="stylesheet" href="comun.css">
+<style>
+  .photo { position: absolute; inset: 0; }
+  .photo .placeholder [data-garment] { width: 380px; height: 540px; margin-top: -160px; }
+  /* Velo oscuro abajo para que el texto se lea sobre cualquier foto */
+  .veil { position: absolute; inset: auto 0 0 0; height: 640px; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.38) 55%, transparent); }
+  .top { position: absolute; top: 60px; left: 60px; }
+  .pill-brand { height: 72px; padding: 0 34px; font-size: 32px; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.4); }
+  .info { position: absolute; left: 70px; right: 70px; bottom: 70px; color: #fff; }
+  .info .display { font-size: 92px; }
+  .info .name { font-size: 36px; font-weight: 600; margin-top: 18px; }
+  .info .row { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; }
+  .info .size { display: flex; gap: 16px; align-items: center; font-size: 30px; font-weight: 600; }
+  .info .size b { height: 56px; min-width: 64px; padding: 0 18px; border-radius: 999px; border: 2px solid #fff; display: grid; place-items: center; font-size: 24px; }
+  .info .price { font-size: 46px; font-weight: 700; }
+  .info .cta { margin-top: 30px; font-size: 26px; opacity: 0.9; }
+  .logo-chip { position: absolute; top: 60px; right: 60px; background: rgb(255 255 255 / 0.92); border-radius: 999px; padding: 12px 22px; }
+  .logo-chip img { height: 34px; display: block; }
+</style>
+</head>
+<body>
+<main class="post">
+  <div class="photo" data-photo="foto">
+    <div class="placeholder"><span data-garment="tubeTop"></span></div>
+  </div>
+  <div class="veil"></div>
+  <div class="top"><span class="pill pill-brand">¡Solo queda 1!</span></div>
+  <div class="logo-chip"><img src="../../public/brand/sheday-horizontal.svg" alt="Sheday"></div>
+  <div class="info">
+    <div class="display">La última</div>
+    <div class="name" data-param="nombre">Top strapless</div>
+    <div class="row">
+      <span class="size">Talla <b data-param="talla">M</b></span>
+      <span class="price" data-param="precio">$229</span>
+    </div>
+    <div class="cta">Apártala por WhatsApp antes de que se vaya</div>
+  </div>
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

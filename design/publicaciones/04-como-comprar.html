@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Cómo comprar · Sheday</title>
+<!-- Carrusel de 4 imágenes: ?slide=0 (portada) a ?slide=3 -->
+<link rel="stylesheet" href="comun.css">
+<style>
+  .slide { display: none; }
+  .slide.on { display: flex; }
+
+  /* Portada */
+  .cover { justify-content: center; padding-bottom: 60px; }
+  .cover .eyebrow { font-size: 46px; }
+  .cover h1 { font-size: 150px; margin-top: 24px; }
+  .cover .rule { margin-top: 44px; }
+  .steps-preview { display: flex; align-items: center; margin-top: 100px; }
+  .steps-preview .n {
+    width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--bone);
+    display: grid; place-items: center; font-size: 84px;
+  }
+  .steps-preview .link { width: 90px; height: 3px; background: rgb(243 231 238 / 0.4); }
+  .steps-preview .labels { display: none; }
+  .labels-row { display: grid; grid-template-columns: repeat(3, 150px); column-gap: 90px; margin-top: 26px; text-align: center; font-size: 24px; font-weight: 600; }
+  .swipe { position: absolute; bottom: 70px; display: flex; align-items: center; gap: 16px; font-size: 26px; }
+  .swipe svg { width: 44px; height: 24px; }
+  .swipe path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Pasos */
+  .step { padding: 90px 90px 0; align-items: flex-start; }
+  .step .num { font-size: 210px; line-height: 0.8; color: var(--brand); }
+  .step .of { font-size: 24px; margin-top: 18px; }
+  .art {
+    align-self: center; margin-top: 30px; width: 900px; height: 600px; border-radius: 12px;
+    background: var(--surface); display: grid; place-items: center; position: relative; overflow: hidden;
+  }
+  .step h2 { font-size: 92px; margin-top: 54px; }
+  .step p { font-size: 34px; line-height: 1.4; margin-top: 22px; max-width: 860px; font-weight: 500; }
+  .dots { position: absolute; bottom: 64px; left: 90px; display: flex; gap: 12px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--ink); width: 40px; border-radius: 7px; }
+  .step .foot-logo { position: absolute; bottom: 52px; right: 90px; height: 44px; }
+
+  /* Paso 1: celular con el catálogo */
+  .phone {
+    width: 300px; height: 540px; margin-top: 90px; border-radius: 44px; border: 4px solid var(--ink);
+    background: var(--paper); padding: 46px 18px 18px; position: relative;
+    box-shadow: 0 30px 50px -30px rgb(43 18 38 / 0.45);
+  }
+  .phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 80px; height: 12px; border-radius: 6px; background: var(--ink); transform: translateX(-50%); }
+  .phone img.mini { height: 26px; display: block; margin: 0 auto 14px; }
+  .phone .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .phone .card { background: var(--surface); border-radius: 10px; height: 168px; padding: 14px 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; --g-fill: var(--paper); --g-width: 2px; }
+  .phone .card span[data-garment] { height: 110px; width: 100%; }
+  .phone .card b { font-size: 14px; }
+  .phone .card .new { position: absolute; }
+  .tap {
+    position: absolute; left: 345px; top: 220px; width: 70px; height: 70px; border-radius: 50%;
+    border: 3px solid var(--brand); background: rgb(196 0 106 / 0.12);
+  }
+  .tag-price {
+    position: absolute; left: 150px; top: 120px; transform: rotate(-12deg);
+    background: var(--ink); color: var(--bone); border-radius: 999px; padding: 14px 26px; font-size: 26px; font-weight: 700;
+  }
+
+  /* Paso 2: conversación de WhatsApp */
+  .chat { width: 640px; display: flex; flex-direction: column; gap: 22px; }
+  .bubble { max-width: 470px; padding: 22px 26px 16px; border-radius: 22px; font-size: 27px; line-height: 1.35; font-weight: 500; position: relative; }
+  .bubble small { display: block; text-align: right; font-size: 17px; color: var(--muted); margin-top: 6px; }
+  .bubble.in { background: var(--paper); align-self: flex-start; border-bottom-left-radius: 6px; box-shadow: 0 2px 6px rgb(43 18 38 / 0.08); }
+  .bubble.out { background: var(--ink); color: var(--bone); align-self: flex-end; border-bottom-right-radius: 6px; }
+  .bubble.out small { color: rgb(243 231 238 / 0.7); }
+  .bubble b { font-weight: 700; }
+
+  /* Paso 3: bolsa y efectivo */
+  .bag-scene { position: relative; width: 720px; height: 540px; }
+  .bag-scene .bag { position: absolute; left: 70px; top: 10px; width: 500px; height: 500px; --i-width: 4px; color: var(--ink); }
+  .bag-scene .cash { position: absolute; right: 0; bottom: 20px; width: 260px; height: 260px; transform: rotate(-10deg); --i-width: 4px; color: var(--ink); }
+  .bag-scene .spark { position: absolute; }
+</style>
+</head>
+<body>
+
+<!-- 0. Portada -->
+<main class="post slide on-ink cover" data-slide="0">
+  <div class="eyebrow">Comprar en Sheday</div>
+  <h1 class="display">es así de fácil</h1>
+  <div class="rule"></div>
+  <div class="steps-preview">
+    <div class="n display">1</div><div class="link"></div><div class="n display">2</div><div class="link"></div><div class="n display">3</div>
+  </div>
+  <div class="labels-row muted"><span>Elige</span><span>Confirma</span><span>Recibe</span></div>
+  <div class="swipe muted">Desliza
+    <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h38M30 3l10 9-10 9"/></svg>
+  </div>
+</main>
+
+<!-- 1. Elige -->
+<main class="post slide step" data-slide="1">
+  <div class="num display">1</div>
+  <div class="art">
+    <div class="phone">
+      <img class="mini" src="../../public/brand/sheday-horizontal.svg" alt="">
+      <div class="grid">
+        <div class="card"><span data-garment="dress"></span><b>$389</b></div>
+        <div class="card"><span data-garment="topHalter"></span><b>$249</b></div>
+        <div class="card"><span data-garment="skirt"></span><b>$299</b></div>
+        <div class="card"><span data-garment="dressSleeves"></span><b>$429</b></div>
+      </div>
+    </div>
+    <span class="tap"></span>
+    <span class="tag-price">Talla M · Rosa</span>
+  </div>
+  <h2 class="display">Elige tus piezas</h2>
+  <p class="balance">Entra a la tienda en línea, escoge talla y color, y agrégalas a tu bolsa.</p>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+
+<!-- 2. Confirma -->
+<main class="post slide step" data-slide="2">
+  <div class="num display">2</div>
+  <div class="art">
+    <div class="chat">
+      <div class="bubble out">Confirmé mi pedido <b>#1001</b> ✓<small>10:24</small></div>
+      <div class="bubble in">¡Gracias! Recibimos tu pedido. ¿A qué hora te queda bien que te lo llevemos?<small>10:26</small></div>
+      <div class="bubble out">Hoy en la tarde, porfa<small>10:27</small></div>
+    </div>
+  </div>
+  <h2 class="display">Confirma tu pedido</h2>
+  <p class="balance">Te escribimos por WhatsApp para acordar el día y la hora de entrega.</p>
+  <div class="dots"><i></i><i class="on"></i><i></i></div>
+  <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+
+<!-- 3. Recibe -->
+<main class="post slide step" data-slide="3">
+  <div class="num display">3</div>
+  <div class="art">
+    <div class="bag-scene">
+      <span class="bag" data-icon="bag"></span>
+      <span class="cash" data-icon="cash"></span>
+      <span class="spark" data-icon="sparkle" style="left:10px; top:60px; width:56px; height:56px"></span>
+      <span class="spark" data-icon="sparkle" style="right:90px; top:90px; width:36px; height:36px"></span>
+    </div>
+  </div>
+  <h2 class="display">Recibe y paga</h2>
+  <p class="balance">Te lo llevamos a tu puerta y pagas en efectivo al recibirlo.</p>
+  <div class="dots"><i></i><i></i><i class="on"></i></div>
+  <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+</main>
+
+<script>
+  const n = new URLSearchParams(location.search).get("slide") ?? "0";
+  document.querySelector(`[data-slide="${n}"]`)?.classList.add("on");
+</script>
+<script src="comun.js"></script>
+</body>
+</html>

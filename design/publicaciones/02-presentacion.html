@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Hola, somos Sheday</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+  .post { padding: 110px 80px 0; }
+  .hello { font-size: 64px; }
+  .logo { width: 470px; margin-top: 34px; }
+  .intro { margin-top: 44px; font-size: 36px; line-height: 1.4; text-align: center; max-width: 800px; font-weight: 500; }
+  .rule { margin-top: 44px; }
+  .garments { display: flex; align-items: flex-end; gap: 30px; margin: auto 0; height: 247px; --g-fill: var(--surface); }
+  .garments > span { display: block; height: 100%; }
+  .features {
+    margin-top: 0; width: calc(100% + 160px); background: var(--surface);
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 54px 60px 64px;
+  }
+  .feature { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+  .feature [data-icon] { width: 84px; height: 84px; color: var(--ink); }
+  .feature b { font-size: 28px; font-weight: 700; }
+  .feature span.t { font-size: 23px; color: var(--muted); line-height: 1.35; max-width: 250px; }
+</style>
+</head>
+<body>
+<main class="post">
+  <div class="hello display">Hola, somos</div>
+  <img class="logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+  <p class="intro balance">Ropa y accesorios para mujer, escogidos pieza por pieza y entregados en tu puerta.</p>
+  <div class="garments">
+    <span data-garment="topHalter" style="height:195px; width:101px"></span>
+    <span data-garment="dress" style="width:170px"></span>
+    <span data-garment="tubeTop" style="height:182px; width:104px"></span>
+    <span data-garment="skirt" style="height:208px; width:153px"></span>
+    <span data-garment="dressSleeves" style="width:177px"></span>
+  </div>
+  <section class="features">
+    <div class="feature"><span data-icon="home"></span><b>A tu puerta</b><span class="t">Te llevamos tu pedido a domicilio</span></div>
+    <div class="feature"><span data-icon="cash"></span><b>Pago en efectivo</b><span class="t">Pagas cuando lo recibes</span></div>
+    <div class="feature"><span data-icon="chat"></span><b>Por WhatsApp</b><span class="t">Te atendemos de persona a persona</span></div>
+  </section>
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

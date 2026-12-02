@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>¿Cuál te llevas? · Sheday</title>
+<!-- Plantilla. Parámetros: ?fotoA=…&fotoB=…&nombreA=…&nombreB=…&precioA=…&precioB=… -->
+<link rel="stylesheet" href="comun.css">
+<style>
+  .post { padding: 80px 50px 0; }
+  h1 { font-size: 104px; }
+  .sub { margin-top: 14px; font-size: 30px; }
+  .pair { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%; }
+  .opt { display: flex; flex-direction: column; gap: 18px; }
+  .photo { height: 760px; border-radius: 12px; }
+  .photo .placeholder [data-garment] { width: 220px; height: 320px; }
+  .badge {
+    position: absolute; left: 22px; bottom: 22px; width: 92px; height: 92px; border-radius: 50%;
+    background: var(--ink); color: var(--bone); display: grid; place-items: center;
+    font-family: "Bodoni Moda", serif; font-size: 54px; z-index: 1;
+  }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 0 6px; }
+  .meta b { font-size: 28px; font-weight: 600; }
+  .meta span { font-size: 28px; font-weight: 700; }
+  .foot { margin-top: auto; margin-bottom: 54px; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+  .cta { height: 64px; padding: 0 30px; font-size: 24px; }
+  .foot-logo { height: 42px; }
+  .spark { position: absolute; width: 46px; height: 46px; }
+</style>
+</head>
+<body>
+<main class="post">
+  <h1 class="display">¿Cuál te llevas?</h1>
+  <p class="sub muted">Vota y dinos cuál te gusta más</p>
+  <span class="spark" data-icon="sparkle" style="left:96px; top:96px"></span>
+  <div class="pair">
+    <div class="opt">
+      <div class="photo" data-photo="fotoA">
+        <div class="placeholder"><span data-garment="dress"></span>Foto A</div>
+        <span class="badge">A</span>
+      </div>
+      <div class="meta"><b data-param="nombreA">Vestido de tirantes</b><span data-param="precioA">$349</span></div>
+    </div>
+    <div class="opt">
+      <div class="photo" data-photo="fotoB">
+        <div class="placeholder"><span data-garment="dressSleeves"></span>Foto B</div>
+        <span class="badge">B</span>
+      </div>
+      <div class="meta"><b data-param="nombreB">Vestido de manga</b><span data-param="precioB">$429</span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="pill pill-ink cta">Comenta A o B</span>
+    <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+  </div>
+</main>
+<script src="comun.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>¿Qué quieres ver? · Sheday</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+  .post { padding: 86px 70px 0; }
+  .eyebrow { font-size: 32px; }
+  h1 { font-size: 86px; margin-top: 18px; text-align: center; }
+  .sub { margin-top: 18px; font-size: 30px; }
+  .grid { margin-top: 40px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card {
+    position: relative; height: 330px; border-radius: 12px; background: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 30px; gap: 22px;
+    --g-fill: var(--surface);
+  }
+  .card .art { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-top: 34px; }
+  .card .art > span { display: block; height: 180px; }
+  .card b { font-size: 32px; font-weight: 700; }
+  .card .n {
+    position: absolute; top: 20px; left: 20px; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 26px;
+  }
+  .foot { margin-top: auto; margin-bottom: 52px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .cta { height: 64px; padding: 0 30px; font-size: 25px; }
+  .foot-logo { height: 44px; }
+</style>
+</head>
+<body>
+<main class="post on-surface">
+  <div class="eyebrow">Tú eliges</div>
+  <h1 class="display balance">¿Qué quieres ver en Sheday?</h1>
+  <p class="sub muted">Ayúdanos a escoger lo que llega</p>
+  <div class="grid">
+    <div class="card"><span class="n">1</span><div class="art"><span data-garment="dress" style="width:124px"></span></div><b>Vestidos</b></div>
+    <div class="card"><span class="n">2</span><div class="art"><span data-garment="tubeTop" style="height:130px; width:75px"></span><span data-garment="skirt" style="height:150px; width:110px"></span></div><b>Conjuntos</b></div>
+    <div class="card"><span class="n">3</span><div class="art"><span data-garment="topHalter" style="height:170px; width:88px"></span><span data-garment="top" style="height:136px; width:138px"></span></div><b>Blusas y tops</b></div>
+    <div class="card"><span class="n">4</span><div class="art"><span data-icon="ring" style="width:170px; height:170px; color: var(--ink); --i-width: 3px"></span></div><b>Accesorios</b></div>
+  </div>
+  <div class="foot">
+    <span class="pill pill-ink cta">Comenta el número de tu favorita</span>
+    <img class="foot-logo" src="../../public/brand/sheday-horizontal.svg" alt="Sheday">
+  </div>
+</main>
+<script src="comun.js"></script>
+</body>
+</html>
