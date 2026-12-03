@@ -176,8 +176,11 @@ export const ADMIN_PRODUCTS = "/admin?seccion=productos";
  */
 export async function deleteProduct(sb: SupabaseClient, id: number, extraPaths: (string | null | undefined)[] = []): Promise<void> {
   const { data: imgs } = await sb.from("product_images").select("path, thumb_path").eq("product_id", id);
-  const { error } = await sb.from("products").delete().eq("id", id);
+  // PostgREST puede responder sin error aunque RLS no haya permitido borrar
+  // ninguna fila. Solicitar la fila afectada evita reportar un falso éxito.
+  const { data: deleted, error } = await sb.from("products").delete().eq("id", id).select("id").maybeSingle();
   if (error) throw error;
+  if (!deleted) throw new Error("No se eliminó el producto. Revisa que tu sesión tenga permisos de administrador e inténtalo de nuevo.");
   const saved = (imgs ?? []).flatMap((i) => [i.path as string, i.thumb_path as string | null]);
   await deleteUnusedProductImages(sb, [...saved, ...extraPaths]).catch(() => {});
 }
