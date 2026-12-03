@@ -66,11 +66,27 @@ export async function verifyHookSignature(headers: Headers, body: string, secret
 
 export class WhatsAppError extends Error {}
 
+/** Verifica la firma X-Hub-Signature-256 de los webhooks de Meta. */
+export async function verifyMetaWebhookSignature(body: string, signature: string | null, appSecret: string): Promise<boolean> {
+  if (!signature?.startsWith("sha256=")) return false;
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(appSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(body)));
+  const expected = `sha256=${Array.from(mac, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  return safeEqual(signature, expected);
+}
+
 /**
  * Manda la plantilla de autenticación (botón "Copiar código") con el código.
  * `to`: número con lada de país, solo dígitos ("523312345678").
  */
-export async function sendWhatsAppCode(to: string, code: string): Promise<void> {
+export async function sendWhatsAppCode(to: string, code: string): Promise<string | null> {
   const token = process.env.WHATSAPP_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   if (!token || !phoneNumberId) throw new WhatsAppError("Faltan WHATSAPP_TOKEN o WHATSAPP_PHONE_NUMBER_ID.");
@@ -100,4 +116,7 @@ export async function sendWhatsAppCode(to: string, code: string): Promise<void> 
     const detail = await res.text().catch(() => "");
     throw new WhatsAppError(`Meta respondió ${res.status}: ${detail.slice(0, 500)}`);
   }
+
+  const result = (await res.json().catch(() => null)) as { messages?: { id?: string }[] } | null;
+  return result?.messages?.[0]?.id ?? null;
 }

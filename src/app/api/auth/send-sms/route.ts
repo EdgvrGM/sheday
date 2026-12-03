@@ -49,7 +49,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendWhatsAppCode(to, code);
+    const messageId = await sendWhatsAppCode(to, code);
+    console.info("send-sms: Meta aceptó el mensaje", { messageId });
   } catch (e) {
     console.error("send-sms:", e instanceof Error ? e.message : e);
     return hookError("No pudimos enviar el código por WhatsApp. Intenta de nuevo en un momento.");
