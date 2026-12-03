@@ -13,9 +13,9 @@ Marca cada casilla al terminar. Última revisión: 3 dic 2026.
 | Pieza | Estado |
 |---|---|
 | Migraciones 0001 a 0008 | ✅ Aplicadas |
-| Login nuevo (celular + código por WhatsApp) | ⏳ Plantilla `sheday_codigo` aprobada; falta configurar webhook de estados y probar (§2) |
+| Login nuevo (celular + código por WhatsApp) | ✅ Plantilla, webhook de estados y flujos probados (§2) |
 | Turnstile (anti-bots) | 💤 Listo en el código, apagado |
-| Dominio `sheday.mx` | 💤 Sin comprar |
+| Dominio `sheday.mx` | 🟡 Comprado en Akky; pendiente conectarlo a Cloudflare (§4) |
 
 ---
 
@@ -31,7 +31,7 @@ Se ejecutan a mano en Supabase → **SQL Editor**, en orden. Copia el archivo co
 - [x] `0006_admin_save_product.sql`: RPC `admin_save_product` (guardar producto en una transacción).
 - [x] `0007_product_size_guide.sql`: columna `products.size_guide` y `admin_save_product` que la guarda (26 nov 2026).
 - [x] `0008_image_colors.sql` (26 nov 2026): columna `product_images.color`, `admin_save_product` que la guarda y `place_order` que guarda en el pedido la foto del color elegido. Se puede ejecutar antes o después del deploy; mientras no se ejecute, los colores de las fotos no se guardan.
-- [ ] `0009` (todavía no existe): endurecimiento de seguridad. Se escribe y se ejecuta **después** de terminar §2.
+- [ ] `0009_security_hardening.sql`: endurece la creación de perfiles, elimina la función de búsqueda por celular, limita largos de texto, optimiza políticas RLS y agrega índices a `order_items`. Ejecutar después de probar Auth (§2).
 
 Para comprobar qué está aplicado:
 
@@ -52,7 +52,7 @@ select
 ## 2. Códigos por WhatsApp (registro, login y recuperar contraseña)
 
 Supabase genera el código y llama a nuestro hook `/api/auth/send-sms`, que lo manda por la API de WhatsApp de Meta.
-**Hasta completar esta sección, en producción no se puede crear cuenta ni entrar con celular** (sí con correo, para las cuentas que tienen uno).
+La configuración y las pruebas de los flujos de autenticación ya se completaron.
 
 ### 2.1 Meta (WhatsApp Business)
 - [x] Portafolio de negocio y app en [developers.facebook.com](https://developers.facebook.com) con el producto **WhatsApp**.
@@ -62,15 +62,14 @@ Supabase genera el código y llama a nuestro hook `/api/auth/send-sms`, que lo m
 - [x] **Token permanente** del *usuario del sistema* `sheday-api` (caducidad: nunca) con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`.
 - [x] **Phone Number ID** (WhatsApp → Configuración de la API): `1567946136391182`.
 
-### 2.2 Webhook de estados de entrega (después del deploy)
+### 2.2 Webhook de estados de entrega
 
 El envío inicial ya responde `200` en Cloudflare. Este endpoint registra cuándo Meta acepta, envía, entrega o marca como fallido cada mensaje. No registra el código OTP ni el número de la clienta.
 
-- [ ] En Cloudflare → Worker `sheday` → Settings → Variables and Secrets, crea los secrets `WHATSAPP_APP_SECRET` (Meta → App settings → Basic → App Secret) y `WHATSAPP_WEBHOOK_VERIFY_TOKEN` (un texto aleatorio que tú elijas).
-- [ ] Haz push y espera a que se despliegue; cada push a `main` despliega a producción.
-- [ ] En Meta for Developers → tu app → WhatsApp → Configuration → Webhooks, registra `https://sheday.sheday.workers.dev/api/webhooks/whatsapp` como Callback URL y pega el mismo `WHATSAPP_WEBHOOK_VERIFY_TOKEN` como Verify Token.
-- [ ] Suscríbete al campo `messages` de WhatsApp Business Account.
-- [ ] Haz un intento nuevo y revisa Cloudflare → Worker → Logs. Busca `send-sms: Meta aceptó el mensaje` y luego `whatsapp-status:` con el mismo `messageId`. `delivered` confirma llegada al dispositivo; `failed` incluye el error de Meta.
+- [x] En Cloudflare → Worker `sheday` → Settings → Variables and Secrets, crea los secrets `WHATSAPP_APP_SECRET` y `WHATSAPP_WEBHOOK_VERIFY_TOKEN`.
+- [x] En Meta for Developers → tu app → WhatsApp → Configuration → Webhooks, registra `https://sheday.sheday.workers.dev/api/webhooks/whatsapp` como Callback URL y pega el mismo `WHATSAPP_WEBHOOK_VERIFY_TOKEN` como Verify Token.
+- [x] Suscríbete al campo `messages` y a la cuenta WABA (`/{WABA-ID}/subscribed_apps`).
+- [x] Haz un intento nuevo y confirma `whatsapp-status: delivered` en los logs de Cloudflare.
 
 La App Secret solo se guarda como secret de Cloudflare; no la pongas en `NEXT_PUBLIC_*` ni la compartas. El endpoint valida `X-Hub-Signature-256` antes de aceptar notificaciones.
 
@@ -87,15 +86,12 @@ La App Secret solo se guarda como secret de Cloudflare; no la pongas en `NEXT_PU
 - [x] **Rate Limits**: 30 SMS por hora para toda la tienda (lo demás, por defecto). Cada código cuesta dinero en Meta; súbelo si las clientas empiezan a ver "Demasiados intentos".
 
 ### 2.5 Probar
-- [ ] Crea una cuenta con tu celular en `/registro`: confirma `delivered` en los logs de Cloudflare.
-- [ ] Entra con celular y contraseña en `/login`.
-- [ ] Recupera la contraseña por WhatsApp en `/recuperar`.
-- [ ] Cambia el celular en `/cuenta`: el código debe llegar al número **nuevo**.
+- [x] Registro, inicio de sesión, recuperación de contraseña y cambio de celular.
 - Si algo falla: Cloudflare → Worker → **Logs** (busca `send-sms:`) y Supabase → **Logs → Auth**.
 
 ### 2.6 Después de probar
-- [ ] En el SQL Editor: `drop function public.auth_email_for_phone(text);` (era del login anterior).
-- [ ] Borra el secreto `SUPABASE_SECRET_KEY` de Cloudflare: ya no se usa.
+- [ ] Ejecuta `0009_security_hardening.sql` en Supabase SQL Editor; esta migración elimina `public.auth_email_for_phone(text)`.
+- [ ] Después de desplegar los cambios, borra el secreto `SUPABASE_SECRET_KEY` de Cloudflare: el servidor ya no lo utiliza.
 
 ---
 
@@ -112,16 +108,18 @@ Evita que un bot pida miles de códigos por WhatsApp (cada uno se cobra). El có
 
 ---
 
-## 4. Dominio `sheday.mx` (cuando lo compres)
+## 4. Dominio `sheday.mx` (comprado en Akky)
 
-- [ ] Cloudflare → **Add a domain** (plan Free).
-- [ ] En el registrador del .mx, pon los *nameservers* de Cloudflare.
-- [ ] Worker → **Custom domains**: `sheday.mx` y `www.sheday.mx`.
-- [ ] **Redirect Rule** de `www` a `sheday.mx`.
+- [ ] En Cloudflare → **Add a domain**, agrega `sheday.mx` al plan Free y revisa los DNS que importe.
+- [ ] Antes de cambiar los *nameservers*, copia a Cloudflare cualquier registro que ya uses, especialmente MX, SPF, DKIM y DMARC si tienes correo con este dominio.
+- [ ] Cuando Cloudflare active la zona, copia los dos *nameservers* que te asignó y cámbialos en Akky, en la configuración del dominio. No uses nameservers de ejemplo ni direcciones IP.
+- [ ] Espera a que Cloudflare marque la zona como **Active**.
+- [ ] Con la zona activa, despliega la configuración de `wrangler.jsonc` para registrar `sheday.mx` y `www.sheday.mx` como Custom Domains; Cloudflare crea los registros DNS y certificados HTTPS. También se pueden agregar desde Worker `sheday` → **Settings → Domains & Routes → Add → Custom Domain**.
+- [ ] Crea una **Redirect Rule** para enviar `www.sheday.mx/*` a `https://sheday.mx/$1`.
 - [ ] Supabase → Authentication → URL Configuration: Site URL `https://sheday.mx` y Redirect URLs `https://sheday.mx/**`.
 - [ ] Supabase → Send SMS hook: cambia la URL a `https://sheday.mx/api/auth/send-sms`.
 - [ ] Turnstile: confirma que `sheday.mx` está en los dominios del widget.
-- [ ] Opcional: desactiva la URL de workers.dev.
+- [ ] Comprueba `https://sheday.mx`, `https://www.sheday.mx` y el flujo de recuperación de contraseña; luego, opcionalmente, desactiva la URL de workers.dev.
 
 ---
 
@@ -148,6 +146,8 @@ Evita que un bot pida miles de códigos por WhatsApp (cada uno se cobra). El có
 | `SEND_SMS_HOOK_SECRET` | `.env.local` y Cloudflare | Secret de runtime |
 | `WHATSAPP_TOKEN` | `.env.local` y Cloudflare | Secret de runtime |
 | `WHATSAPP_PHONE_NUMBER_ID` | `.env.local` y Cloudflare | Secret de runtime |
+| `WHATSAPP_APP_SECRET` | `.env.local` y Cloudflare | Secret de runtime |
+| `WHATSAPP_WEBHOOK_VERIFY_TOKEN` | `.env.local` y Cloudflare | Secret de runtime |
 
 Las `NEXT_PUBLIC_*` se incrustan al compilar: si las cambias, hay que volver a desplegar.
 Plantilla completa en `.env.example`.
